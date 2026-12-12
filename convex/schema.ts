@@ -1,0 +1,48 @@
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export default defineSchema({
+  sessions: defineTable({
+    heightCm: v.number(),
+    weightKg: v.number(),
+    size: v.string(),
+    shopFor: v.string(),
+    note: v.optional(v.string()),
+    status: v.string(),
+    styleRead: v.optional(v.string()),
+    lesson: v.optional(v.string()),
+    faceShape: v.optional(v.string()),
+    hair: v.optional(v.string()),
+    coloring: v.optional(v.string()),
+    build: v.optional(v.string()),
+    error: v.optional(v.string()),
+    snapshotId: v.optional(v.id("_storage")),
+    stillId: v.optional(v.id("_storage")),
+    selectedProductId: v.optional(v.id("products")),
+    updatedAt: v.number(),
+  }),
+  events: defineTable({
+    sessionId: v.id("sessions"),
+    kind: v.string(),
+    message: v.string(),
+    createdAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+  products: defineTable({
+    sessionId: v.id("sessions"),
+    title: v.string(),
+    url: v.string(),
+    shop: v.string(),
+    price: v.optional(v.string()),
+    imageUrl: v.optional(v.string()),
+    imageId: v.optional(v.id("_storage")),
+    reason: v.optional(v.string()),
+    lesson: v.optional(v.string()),
+    rank: v.optional(v.number()),
+    garmentStatus: v.optional(v.string()),
+    generatedImageId: v.optional(v.id("_storage")),
+    fitStatus: v.optional(v.string()),
+    fittedImageId: v.optional(v.id("_storage")),
+    fitStillId: v.optional(v.id("_storage")),
+    createdAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+});
